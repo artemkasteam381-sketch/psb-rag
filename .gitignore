@@ -6,3 +6,5 @@ models/
 pytorch_model*.bin
 *.pt
 *.pth
+.venv-rocm/
+model/

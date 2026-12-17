@@ -6,7 +6,7 @@ import torch
 
 
 model1 = SentenceTransformer("BAAI/bge-m3")
-model2 = SentenceTransformer("Qwen/Qwen3-Embedding-0.6B")
+model2 = SentenceTransformer("Qwen/Qwen3-Embedding-4B")
 df = pd.read_pickle("parsed/fragments.pkl")
 
 
@@ -111,8 +111,6 @@ def base(model):
         # 19
         "Списание офисной мебели оформляется инвентаризационной комиссией.",
     ]
-
-    question = "В декабре 2026 года: " + question
     chunk_embeddings = model.encode(chunks, normalize_embeddings=True)
     query_embedding = model.encode(question, normalize_embeddings=True)
 
@@ -175,8 +173,3 @@ def base(model):
         print(chunks[index])
         print()
 
-
-for m in [model1, model2]:
-    base(m)
-
-#короче судя по тестам
