@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+block A/data/
+block B/data/
+block C/data/
+block D/data/
+block E/data/
+block F/data/
+rag_backup_*/
+*.zip
+.env
+.env.*
+*.sqlite3*
+.pytest_cache/
+/rag_tests/runs/
