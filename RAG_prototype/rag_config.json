@@ -1,0 +1,45 @@
+{
+  "default_profile": "compact",
+  "repository": "..",
+  "data_dir": "data",
+  "ollama_model": "qwen3.5:4b",
+  "ollama_url": "http://localhost:11434",
+  "timeout": 600,
+  "generator_num_ctx": 16384,
+  "generator_num_predict": 2048,
+  "b_num_ctx": 16384,
+  "judge_num_ctx": 32768,
+  "judge_num_predict": 3072,
+  "top_k": 8,
+  "max_fragments": 40,
+  "search_defaults": {
+    "embedding_device": "cpu",
+    "reranker_device": "cpu",
+    "dtype": "auto",
+    "embedding_max_tokens": 2048,
+    "reranker_max_tokens": 8192,
+    "reranker_batch_size": 1,
+    "candidates": 30,
+    "rrf_k": 60,
+    "dense_weight": 0.8,
+    "bm25_weight": 0.2,
+    "local_files_only": false
+  },
+  "profiles": {
+    "compact": {
+      "mode": "hybrid",
+      "embedding": "qwen3_06b",
+      "reranker": "Qwen/Qwen3-Reranker-0.6B"
+    },
+    "original": {
+      "mode": "hybrid",
+      "embedding": "qwen3_4b",
+      "reranker": "Qwen/Qwen3-Reranker-8B"
+    },
+    "bm25": {
+      "mode": "bm25",
+      "embedding": "qwen3_06b",
+      "reranker": null
+    }
+  }
+}
